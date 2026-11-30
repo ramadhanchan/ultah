@@ -575,13 +575,6 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: .01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: .01ms !important;
-    }
-  }
 </style>
 </head>
 <body class="locked">
@@ -665,7 +658,6 @@
   document.getElementById("secretGo").href =
     "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(CONFIG.waText);
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ambient = document.getElementById("ambient");
   const confettiBox = document.getElementById("confetti");
   const sceneOpen = document.getElementById("sceneOpen");
@@ -674,22 +666,19 @@
   const sound = document.getElementById("sound");
   const music = document.getElementById("music");
 
-  if (!reduceMotion) {
-    const bits = ["♡", "✦", "♡", "✧", "♡", "·"];
-    for (let i = 0; i < 11; i++) {
-      const span = document.createElement("span");
-      span.textContent = bits[i % bits.length];
-      span.style.left = (4 + Math.random() * 92) + "%";
-      span.style.fontSize = (12 + Math.random() * 12) + "px";
-      span.style.color = i % 3 === 0 ? "#a83f3b" : i % 3 === 1 ? "#e9a7b4" : "#8ba678";
-      span.style.setProperty("--dur", (14 + Math.random() * 12) + "s");
-      span.style.setProperty("--delay", (-Math.random() * 18) + "s");
-      ambient.appendChild(span);
-    }
+  const bits = ["♡", "✦", "♡", "✧", "♡", "·"];
+  for (let i = 0; i < 11; i++) {
+    const span = document.createElement("span");
+    span.textContent = bits[i % bits.length];
+    span.style.left = (4 + Math.random() * 92) + "%";
+    span.style.fontSize = (12 + Math.random() * 12) + "px";
+    span.style.color = i % 3 === 0 ? "#a83f3b" : i % 3 === 1 ? "#e9a7b4" : "#8ba678";
+    span.style.setProperty("--dur", (14 + Math.random() * 12) + "s");
+    span.style.setProperty("--delay", (-Math.random() * 18) + "s");
+    ambient.appendChild(span);
   }
 
   function burstConfetti() {
-    if (reduceMotion) return;
     const colors = ["#a83f3b", "#e9a7b4", "#8ba678", "#f2c14e", "#fffaf0", "#c3e0f2"];
     const frag = document.createDocumentFragment();
     for (let i = 0; i < 90; i++) {
@@ -732,7 +721,7 @@
       document.body.classList.remove("locked");
       burstConfetti();
       sceneCard.focus?.();
-    }, reduceMotion ? 0 : 620);
+    }, 620);
   }
 
   envelope.addEventListener("click", openLetter);
@@ -772,7 +761,6 @@
   let secretReturnFocus = null;
 
   function heartBurst() {
-    if (reduceMotion) return;
     for (let i = 0; i < 16; i++) {
       const h = document.createElement("span");
       h.className = "heart";
